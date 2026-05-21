@@ -1,0 +1,161 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  heroImage?: string;
+  tags?: string[];
+  gallery?: string[];
+  mapEmbed?: string;
+  videos?: string[];
+}
+
+const { title, description, pubDate, updatedDate, heroImage, tags, gallery, mapEmbed, videos } = Astro.props;
+
+const dateStr = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} />
+  </head>
+  <body>
+    <Header />
+
+    <main>
+      <!-- Hero Image -->
+      {heroImage ? (
+        <div class="relative w-full overflow-hidden" style="height: clamp(320px, 50vh, 560px);">
+          <img
+            src={heroImage}
+            alt={title}
+            class="w-full h-full object-cover"
+            style="margin: 0;"
+          />
+          <div class="hero-overlay absolute inset-0 flex flex-col items-center justify-end pb-10 px-4">
+            <div class="text-center max-w-3xl">
+              {tags && tags.length > 0 && (
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                  {tags.map((tag) => (
+                    <span class="tag-pill" style="background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.4);">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <h1 class="text-white text-4xl sm:text-5xl font-bold leading-tight mb-3" style="font-family: 'Playfair Display', Georgia, serif; text-shadow: 0 2px 8px rgba(0,0,0,0.4);">
+                {title}
+              </h1>
+              <p class="text-white/80 text-sm uppercase tracking-widest">{dateStr}</p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div class="max-w-3xl mx-auto px-4 pt-12 pb-6 text-center">
+          {tags && tags.length > 0 && (
+            <div class="flex flex-wrap justify-center gap-2 mb-4">
+              {tags.map((tag) => (
+                <span class="tag-pill">{tag}</span>
+              ))}
+            </div>
+          )}
+          <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-3 text-slate-800" style="font-family: 'Playfair Display', Georgia, serif;">
+            {title}
+          </h1>
+          <p class="text-slate-400 text-sm uppercase tracking-widest">{dateStr}</p>
+        </div>
+      )}
+
+      <!-- Post Body -->
+      <article class="max-w-3xl mx-auto px-4 py-10">
+        {updatedDate && (
+          <p class="text-sm text-slate-400 italic mb-6">
+            Last updated: {updatedDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </p>
+        )}
+        <div class="prose prose-lg prose-slate max-w-none">
+          <slot />
+        </div>
+
+        <!-- Photo Gallery -->
+        {gallery && gallery.length > 0 && (
+          <section class="mt-14">
+            <h2 class="text-2xl font-bold mb-6 text-slate-800" style="font-family: 'Playfair Display', Georgia, serif;">
+              Photo Gallery
+            </h2>
+            <div class="grid gap-3" style={`grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));`}>
+              {gallery.map((src, i) => (
+                <div class="overflow-hidden rounded-xl aspect-square">
+                  <img
+                    src={src}
+                    alt={`Gallery photo ${i + 1}`}
+                    class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                    style="margin: 0;"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Embedded Map -->
+        {mapEmbed && (
+          <section class="mt-14">
+            <h2 class="text-2xl font-bold mb-6 text-slate-800" style="font-family: 'Playfair Display', Georgia, serif;">
+              Where I Went
+            </h2>
+            <div class="map-wrapper">
+              <iframe
+                src={mapEmbed}
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Trip location map"
+              ></iframe>
+            </div>
+          </section>
+        )}
+
+        <!-- Videos -->
+        {videos && videos.length > 0 && (
+          <section class="mt-14">
+            <h2 class="text-2xl font-bold mb-6 text-slate-800" style="font-family: 'Playfair Display', Georgia, serif;">
+              Videos
+            </h2>
+            <div class="flex flex-col gap-8">
+              {videos.map((src, i) => (
+                <div class="video-wrapper rounded-xl overflow-hidden shadow-md">
+                  <iframe
+                    src={src}
+                    title={`Video ${i + 1}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Back link -->
+        <div class="mt-16 pt-8 border-t border-slate-100">
+          <a href="/" class="text-sm font-semibold uppercase tracking-wide" style="color: #0d9488; text-decoration: none;">
+            &larr; Back to all adventures
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <Footer />
+  </body>
+</html>

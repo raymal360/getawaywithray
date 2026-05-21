@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"N:/claude projects/getawaywithray\" && STATUS=$(git status --porcelain) && if [ -z \"$STATUS\" ]; then exit 0; else git add . && git commit -m \"auto: session edits $(date +\"%Y-%m-%d %H:%M\")\" && git push; fi",
+            "timeout": 30,
+            "statusMessage": "Saving session changes to GitHub..."
+          }
+        ]
+      }
+    ]
+  }
+}

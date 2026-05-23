@@ -1,0 +1,9 @@
+{
+  "content": "src/content",
+  "media": "public/images",
+  "public": "public",
+  "code": "src/layouts",
+  "configs": [],
+  "custom-commit": false,
+  "arrangement": []
+}
